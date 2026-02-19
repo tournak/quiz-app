@@ -10,7 +10,7 @@ startButton.addEventListener("click", async (e) => {
     const postData = {
         limit: limitInput.value,
         difficulty: difficultyInput.value,
-        categories: [...document.querySelectorAll(".categoryInput.selected")].map(c => c.value),
+        categories: [...document.querySelectorAll(".categoryInput:checked")].map(c => c.value),
     }
 
     const response = await fetch("/trivia", {
