@@ -14,12 +14,15 @@ app.get("/app", (req, res) => {
 })
 
 // Routes
-app.post("/trivia", (req, res) => {
+app.post("/trivia", async (req, res) => {
     const { limit, categories, difficulty } = req.body;
 
-    console.log(limit, difficulty, categories);
+    const triviaResponse = await fetch(
+        `https://the-trivia-api.com/v2/questions?limit=${limit}&difficulty=${difficulty}categories=${categories.join(',')}`
+    )
+    const triviaQuestions = await triviaResponse.json();
 
-    return res.status(200).json({"message": "success"})
+    return res.status(200).json(triviaQuestions);
 })
 
 // Server start
