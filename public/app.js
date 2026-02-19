@@ -2,41 +2,85 @@
 const startButton = document.getElementById("startButton");
 const limitInput = document.getElementById("limitInput");
 const difficultyInput = document.getElementById("difficultyInput");
+const triviaSettings = document.getElementById("triviaSettings");
 const trivia = document.getElementById("trivia");
+const questionContainer = document.getElementById("questionContainer");
+const nextQuestion = document.getElementById("nextQuestion");
+
+// State
+let score = 0;
+let questions;
+let question;
+let currentQuestionIndex = 0;
 
 // Functions
-function loadTrivia(questions) {
-    for (const question of questions) {
-        const questionEl = document.createElement("div");
-        questionEl.classList.add("question");
+function populateQuestion() {
+    questionContainer.innerHTML = ""; // Clear previous question
+    nextQuestion.disabled = true;
 
-        const answersEl = document.createElement("div");
-        answersEl.classList.add("answers");
+    const questionEl = document.createElement("div");
+    questionEl.classList.add("question");
 
-        const answers = [];
+    const answersEl = document.createElement("div");
+    answersEl.classList.add("answers");
 
-        for (const incorrect of question.incorrectAnswers)
-            answers.push({ answer: incorrect, correct: false })
+    const answers = [];
 
-        answers.push({ answer: question.correctAnswer, correct: true })
-        answers.sort(() => Math.random() - 0.5) // Simple randomization
+    for (const incorrect of question.incorrectAnswers)
+        answers.push({ answer: incorrect, correct: false });
 
-        for (const answer of answers) {
-            let answerEl = document.createElement("button");
-            answerEl.classList.add("answer");
-            answerEl.textContent = answer.answer;
-            answersEl.append(answerEl);
-        }
+    answers.push({ answer: question.correctAnswer, correct: true });
+    answers.sort(() => Math.random() - 0.5); // Simple randomization
 
-        const questionText = document.createElement("div");
-        questionText.classList.add("questionText");
-        questionText.textContent = question.question.text;
+    question.answers = answers;
 
-        questionEl.append(questionText);
-        questionEl.append(answersEl);
+    for (const answer of answers) {
+        let answerEl = document.createElement("button");
+        answerEl.classList.add("answer");
+        answerEl.textContent = answer.answer;
 
-        trivia.appendChild(questionEl);
+        answerEl.addEventListener("click", () => {
+            nextQuestion.disabled = false;
+
+            const allAnswers = document.getElementsByClassName("answer");
+
+            for (const el of allAnswers) {
+                const answerText = el.textContent;
+                const answerData = question.answers.find(a => a.answer === answerText);
+
+                el.classList.add(answerData.correct ? "correct" : "incorrect");
+                el.disabled = true;
+            }
+
+            if (answer.correct) score++;
+        });
+
+        answersEl.append(answerEl);
     }
+
+    const questionText = document.createElement("div");
+    questionText.classList.add("questionText");
+    questionText.textContent = question.question.text;
+
+    questionEl.append(questionText);
+    questionEl.append(answersEl);
+
+    questionContainer.appendChild(questionEl);
+}
+
+function startGame() {
+    triviaSettings.style.display = "none";
+    trivia.style.display = "block";
+
+    question = questions[currentQuestionIndex];
+    populateQuestion();
+
+    nextQuestion.addEventListener("click", () => {
+        currentQuestionIndex++;
+        question = questions[currentQuestionIndex];
+        populateQuestion();
+
+    });
 }
 
 // Event Listeners
@@ -55,7 +99,6 @@ startButton.addEventListener("click", async (e) => {
         body: JSON.stringify(postData),
     });
 
-    const questions = await response.json();
-    loadTrivia(questions);
+    questions = await response.json();
+    startGame();
 });
-
