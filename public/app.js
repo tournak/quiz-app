@@ -22,6 +22,7 @@ function loadTrivia(questions) {
         for (const answer of answers) {
             let answerEl = document.createElement("button");
             answerEl.setAttribute("class", "answer");
+            answerEl.textContent = answer.answer;
             questionEl.append(answerEl);
         }
 
