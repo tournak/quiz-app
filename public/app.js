@@ -9,6 +9,22 @@ function loadTrivia(questions) {
     for (const question of questions) {
         const questionEl = document.createElement("div");
         questionEl.textContent = question.question.text;
+
+        const answersEl = document.createElement("div");
+        const answers = [];
+
+        for (const incorrect of question.incorrectAnswers)
+            answers.push({ answer: incorrect, correct: false })
+
+        answers.push({ answer: question.correctAnswer, correct: true })
+        answers.sort(() => Math.random() - 0.5) // Simple randomization
+
+        for (const answer of answers) {
+            let answerEl = document.createElement("button");
+            answerEl.setAttribute("class", "answer");
+            questionEl.append(answerEl);
+        }
+
         trivia.appendChild(questionEl);
     }
 }
