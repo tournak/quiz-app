@@ -8,9 +8,11 @@ const trivia = document.getElementById("trivia");
 function loadTrivia(questions) {
     for (const question of questions) {
         const questionEl = document.createElement("div");
-        questionEl.textContent = question.question.text;
+        questionEl.classList.add("question");
 
         const answersEl = document.createElement("div");
+        answersEl.classList.add("answers");
+
         const answers = [];
 
         for (const incorrect of question.incorrectAnswers)
@@ -21,10 +23,17 @@ function loadTrivia(questions) {
 
         for (const answer of answers) {
             let answerEl = document.createElement("button");
-            answerEl.setAttribute("class", "answer");
+            answerEl.classList.add("answer");
             answerEl.textContent = answer.answer;
-            questionEl.append(answerEl);
+            answersEl.append(answerEl);
         }
+
+        const questionText = document.createElement("div");
+        questionText.classList.add("questionText");
+        questionText.textContent = question.question.text;
+
+        questionEl.append(questionText);
+        questionEl.append(answersEl);
 
         trivia.appendChild(questionEl);
     }
