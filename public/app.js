@@ -7,9 +7,9 @@ const trivia = document.getElementById("trivia");
 // Functions
 function loadTrivia(questions) {
     for (const question of questions) {
-        const question = document.createElement("div");
-        question.textContent = question.question.text;
-        trivia.appendChild(question);
+        const questionEl = document.createElement("div");
+        questionEl.textContent = question.question.text;
+        trivia.appendChild(questionEl);
     }
 }
 
