@@ -2,6 +2,16 @@
 const startButton = document.getElementById("startButton");
 const limitInput = document.getElementById("limitInput");
 const difficultyInput = document.getElementById("difficultyInput");
+const trivia = document.getElementById("trivia");
+
+// Functions
+function loadTrivia(questions) {
+    for (const question of questions) {
+        const question = document.createElement("div");
+        question.textContent = question.question.text;
+        trivia.appendChild(question);
+    }
+}
 
 // Event Listeners
 startButton.addEventListener("click", async (e) => {
@@ -15,11 +25,11 @@ startButton.addEventListener("click", async (e) => {
 
     const response = await fetch("/trivia", {
         method: "POST",
-        headers: {"Content-Type": "application/json"},
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(postData),
     });
 
-    const data = await response.json();
+    const questions = await response.json();
+    loadTrivia(questions);
+});
 
-    console.log(data);
-})
