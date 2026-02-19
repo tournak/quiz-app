@@ -1,9 +1,11 @@
 // Elements
+const triviaSettings = document.getElementById("triviaSettings");
+const trivia = document.getElementById("trivia");
+const triviaResults = document.getElementById("triviaResults");
+const scoreElement = document.getElementById("score");
 const startButton = document.getElementById("startButton");
 const limitInput = document.getElementById("limitInput");
 const difficultyInput = document.getElementById("difficultyInput");
-const triviaSettings = document.getElementById("triviaSettings");
-const trivia = document.getElementById("trivia");
 const questionContainer = document.getElementById("questionContainer");
 const nextQuestion = document.getElementById("nextQuestion");
 
@@ -76,11 +78,21 @@ function startGame() {
     populateQuestion();
 
     nextQuestion.addEventListener("click", () => {
+        if (currentQuestionIndex === questions.length - 1) {
+            endGame();
+        }
         currentQuestionIndex++;
         question = questions[currentQuestionIndex];
         populateQuestion();
 
     });
+}
+
+function endGame() {
+    trivia.style.display = "none";
+    triviaResults.style.display = "block";
+
+    scoreElement.textContent = `${score} / ${questions.length} questions`;
 }
 
 // Event Listeners
