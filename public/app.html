@@ -9,31 +9,32 @@
 <h1>Quiz Yourself!</h1>
 <form>
     <label>
-        Total Questions: <input type="number" min="3" max="10" value="5">
+        Total Questions: <input id="limitInput" type="number" min="3" max="10" value="5">
     </label>
     <div>
-        <label>Categories:</label>
-        <label><input type="checkbox" name="category" value="all"> All</label>
-        <label><input type="checkbox" name="category" value="music"> Music</label>
-        <label><input type="checkbox" name="category" value="sport_and_leisure"> Sport & Leisure</label>
-        <label><input type="checkbox" name="category" value="film_and_tv"> Film & TV</label>
-        <label><input type="checkbox" name="category" value="arts_and_literature"> Arts & Literature</label>
-        <label><input type="checkbox" name="category" value="history"> History</label>
-        <label><input type="checkbox" name="category" value="society_and_culture"> Society & Culture</label>
-        <label><input type="checkbox" name="category" value="science"> Science</label>
-        <label><input type="checkbox" name="category" value="geography"> Geography</label>
-        <label><input type="checkbox" name="category" value="food_and_drink"> Food & Drink</label>
-        <label><input type="checkbox" name="category" value="general_knowledge"> General Knowledge</label>
-    </div>
-    <div>
-        <label for="difficulty">Difficulty:</label>
-        <select name="difficulty" id="difficulty">
+        <label for="difficultyInput">Difficulty:</label>
+        <select id="difficultyInput" name="difficulty">
             <option value="easy">Easy</option>
             <option value="medium">Medium</option>
             <option value="hard">Hard</option>
         </select>
     </div>
-    <input type="submit" value="Start Trivia">
+    <div>
+        <label>Categories:</label>
+        <label><input class="categoryInput" type="checkbox" name="category" value="all"> All</label>
+        <label><input class="categoryInput" type="checkbox" name="category" value="music"> Music</label>
+        <label><input class="categoryInput" type="checkbox" name="category" value="sport_and_leisure"> Sport & Leisure</label>
+        <label><input class="categoryInput" type="checkbox" name="category" value="film_and_tv"> Film & TV</label>
+        <label><input class="categoryInput" type="checkbox" name="category" value="arts_and_literature"> Arts & Literature</label>
+        <label><input class="categoryInput" type="checkbox" name="category" value="history"> History</label>
+        <label><input class="categoryInput" type="checkbox" name="category" value="society_and_culture"> Society & Culture</label>
+        <label><input class="categoryInput" type="checkbox" name="category" value="science"> Science</label>
+        <label><input class="categoryInput" type="checkbox" name="category" value="geography"> Geography</label>
+        <label><input class="categoryInput" type="checkbox" name="category" value="food_and_drink" checked> Food & Drink</label>
+        <label><input class="categoryInput" type="checkbox" name="category" value="general_knowledge" checked> General Knowledge</label>
+    </div>
+    <input id="startButton" type="submit" value="Start Trivia">
 </form>
+<script src="app.js"></script>
 </body>
 </html>
