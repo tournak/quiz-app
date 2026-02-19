@@ -80,11 +80,11 @@ function startGame() {
     nextQuestion.addEventListener("click", () => {
         if (currentQuestionIndex === questions.length - 1) {
             endGame();
+            return;
         }
         currentQuestionIndex++;
         question = questions[currentQuestionIndex];
         populateQuestion();
-
     });
 }
 
