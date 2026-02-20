@@ -124,6 +124,13 @@ startButton.addEventListener("click", async (e) => {
         body: JSON.stringify(postData),
     });
 
-    questions = await response.json();
+    const data = await response.json();
+
+    if (!response.ok) {
+        alert(`Request failed: ${data.error}`);
+        return;
+    }
+
+    questions = data;
     startGame();
 });

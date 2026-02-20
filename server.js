@@ -36,10 +36,16 @@ app.post("/trivia", async (req, res) => {
     let triviaUrl = `https://the-trivia-api.com/v2/questions?limit=${limit}&difficulty=${difficulty}`
     if (!categories.includes("all")) triviaUrl += `&categories=${categories.join(',')}`
 
-    const triviaResponse = await fetch(triviaUrl)
-    const triviaQuestions = await triviaResponse.json();
+    try {
+        const triviaResponse = await fetch(triviaUrl);
+        if (!triviaResponse.ok)
+            return res.status(triviaResponse.status).json({ error: "trivia API request failed" });
 
-    return res.status(200).json(triviaQuestions);
+        const triviaQuestions = await triviaResponse.json();
+        return res.status(200).json(triviaQuestions);
+    } catch (e) {
+        return res.status(500).json({ error: "trivia API request failed" });
+    }
 })
 
 // Server start
