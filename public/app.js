@@ -20,6 +20,7 @@ let currentQuestionIndex = 0;
 function populateQuestion() {
     questionContainer.innerHTML = ""; // Clear previous question
     nextQuestion.disabled = true;
+    nextQuestion.textContent = currentQuestionIndex === questions.length - 1 ? "See Results" : "Next Question";
 
     const questionEl = document.createElement("div");
     questionEl.classList.add("question");
