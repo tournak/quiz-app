@@ -17,9 +17,10 @@ app.get("/app", (req, res) => {
 app.post("/trivia", async (req, res) => {
     const { limit, categories, difficulty } = req.body;
 
-    const triviaResponse = await fetch(
-        `https://the-trivia-api.com/v2/questions?limit=${limit}&difficulty=${difficulty}&categories=${categories.join(',')}`
-    )
+    let triviaUrl = `https://the-trivia-api.com/v2/questions?limit=${limit}&difficulty=${difficulty}`
+    if (categories !== "all") triviaUrl += `&categories=${categories.join(',')}`
+
+    const triviaResponse = await fetch(triviaUrl)
     const triviaQuestions = await triviaResponse.json();
 
     return res.status(200).json(triviaQuestions);
