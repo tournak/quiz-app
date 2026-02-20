@@ -1,0 +1,86 @@
+body {
+    background-color: #3b1f6b;
+    color: #f5c518;
+    font-family: sans-serif;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+/* Form */
+#triviaSettings {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#triviaSettings label:first-child {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#triviaSettings > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#startButton {
+    align-self: flex-start;
+    font-size: 1em;
+    padding: 8px 20px;
+}
+
+/* Questions */
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.answer {
+    display: block;
+    width: 100%;
+    margin: 6px 0;
+    text-align: left;
+}
+
+.questionText {
+    font-size: 1.2em;
+    margin-bottom: 16px;
+}
+
+.correct {
+    background-color: #1a4d1a;
+    color: #6dff6d;
+    border-color: #6dff6d;
+}
+
+.incorrect {
+    background-color: #4d1a1a;
+    color: #ff6d6d;
+    border-color: #ff6d6d;
+}
+
+
+/* Results */
+#triviaResults {
+    text-align: center;
+}
+
+#score {
+    margin: 12px 0;
+}
+
+input, select, button {
+    background-color: #2a1050;
+    color: #f5c518;
+    border: 1px solid #f5c518;
+    padding: 6px 12px;
+    cursor: pointer;
+}
