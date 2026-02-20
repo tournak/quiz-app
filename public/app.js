@@ -8,6 +8,7 @@ const limitInput = document.getElementById("limitInput");
 const difficultyInput = document.getElementById("difficultyInput");
 const questionContainer = document.getElementById("questionContainer");
 const nextQuestion = document.getElementById("nextQuestion");
+const messageElement = document.getElementById("message");
 
 // State
 let score = 0;
@@ -92,7 +93,18 @@ function endGame() {
     trivia.style.display = "none";
     triviaResults.style.display = "block";
 
-    scoreElement.textContent = `${score} / ${questions.length} questions`;
+    scoreElement.textContent = `You correctly answered ${score} / ${questions.length} questions`;
+
+    let message;
+    const percentage = score / questions.length;
+
+    if (percentage <= 0.2) message = "Better Luck Next Time!";
+    else if (percentage <= 0.4) message = "Solid Effort!";
+    else if (percentage <= 0.6) message = "Good Job!";
+    else if (percentage <= 0.8) message = "Excellent!";
+    else if (percentage <= 1) message = "Perfect!";
+
+    messageElement.textContent = message;
 }
 
 // Event Listeners
