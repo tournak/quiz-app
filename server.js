@@ -13,12 +13,28 @@ app.get("/app", (req, res) => {
     res.sendFile(path.join(__dirname, "public/app.html"));
 })
 
+const VALID_DIFFICULTIES = ["easy", "medium", "hard"];
+const VALID_CATEGORIES = ["all", "music", "sport_and_leisure", "film_and_tv", "arts_and_literature", "history", "society_and_culture", "science", "geography", "food_and_drink", "general_knowledge"];
+
 // Routes
 app.post("/trivia", async (req, res) => {
     const { limit, categories, difficulty } = req.body;
 
+    if (!limit || limit < 3 || limit > 10)
+        return res.status(400).json({ error: "Limit must be between 3 and 10" });
+
+    if (!VALID_DIFFICULTIES.includes(difficulty))
+        return res.status(400).json({ error: "Invalid difficulty" });
+
+    if (!Array.isArray(categories) || categories.length === 0)
+        return res.status(400).json({ error: "Categories must be a non-empty array" });
+
+    const invalidCategory = categories.find(c => c !== "all" && !VALID_CATEGORIES.includes(c));
+    if (invalidCategory)
+        return res.status(400).json({ error: `Invalid category: ${invalidCategory}` });
+
     let triviaUrl = `https://the-trivia-api.com/v2/questions?limit=${limit}&difficulty=${difficulty}`
-    if (categories !== "all") triviaUrl += `&categories=${categories.join(',')}`
+    if (!categories.includes("all")) triviaUrl += `&categories=${categories.join(',')}`
 
     const triviaResponse = await fetch(triviaUrl)
     const triviaQuestions = await triviaResponse.json();
